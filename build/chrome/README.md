@@ -22,12 +22,13 @@ This extension does not collect any user data and operates solely on the page co
 
 This extension currently supports the following interface languages:
 
-- **English**
-- **Spanish**
-- **French**
-- **Portuguese**
-- **Traditional chinese**
-- **Japanese**
+- **English** (en)
+- **Spanish** (es)
+- **French** (fr)
+- **Portuguese** (pt) · by [@evolverzilla-rgb](https://github.com/evolverzilla-rgb)
+- **Traditional chinese** (zh-hant, zh-tw, zh) · by [@kkukileon305](https://github.com/kkukileon305)
+- **Japanese** (ja) · by [@kkukileon305](https://github.com/kkukileon305)
+- **Danish** (da) · by [@ssnielsen](https://github.com/ssnielsen)
 
 If you use X in another language and want the extension to work for you too, you can help!
 <br />Open a [Pull Request](https://github.com/alterebro/bye-for-you/pulls) or [Issue](https://github.com/alterebro/bye-for-you/issues) with the translations used for the "For You" and "Following" tabs, including the language code:
