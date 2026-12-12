@@ -23,36 +23,46 @@
 		return LANG_MAP[fullLang] || LANG_MAP[baseLang] || LANG_MAP['en'];
 	};
 
+	const getTabKind = (tab, labels) => {
+		const pinned = tab.getAttribute('data-pinned-timeline');
+		if (pinned === 'for-you' || pinned === 'following') return pinned;
+
+		const text = tab.textContent.trim().toLowerCase();
+		if (text.includes(labels.forYou.toLowerCase())) return 'for-you';
+		if (text.includes(labels.following.toLowerCase())) return 'following';
+		return null;
+	};
+
 	const removeForYouAndSelectFollowing = () => {
-		const { forYou, following } = getLabels();
-		const navTabs = document.querySelectorAll('div[role="tablist"] div[role="tab"]');
-		let selectFollowing = false;
+		const labels = getLabels();
+		const navTabs = document.querySelectorAll('[role="tablist"] [role="tab"]');
+		if (!navTabs.length) return;
+
+		let forYouTab = null;
+		let followingTab = null;
 
 		navTabs.forEach(tab => {
-			const label = tab.textContent.trim();
-
-			if (label.toLowerCase() === forYou.toLowerCase()) {
-				const parent = tab.closest('div[role="presentation"]');
-				const isSelected = tab.getAttribute('aria-selected') === 'true';
-				if (parent) {
-					if (isSelected) selectFollowing = true;
-					parent.remove();
-				}
+			const kind = getTabKind(tab, labels);
+			if (kind === 'for-you' && !forYouTab) {
+				forYouTab = tab;
+			} else if (kind === 'following' && !followingTab) {
+				followingTab = tab;
 			}
 		});
 
-		if (selectFollowing) {
-			navTabs.forEach(tab => {
-				const label = tab.textContent.trim();
-				if (label.toLowerCase() === following.toLowerCase()) {
-					tab.click();
-				}
-			});
+		if (!forYouTab) return;
+
+		const isSelected = forYouTab.getAttribute('aria-selected') === 'true';
+		if (isSelected && followingTab) {
+			followingTab.click();
 		}
+
+		const parent = forYouTab.closest('[role="presentation"]');
+		(parent || forYouTab).remove();
 	};
 
 	const waitForTabs = () => {
-		const tabsExist = document.querySelectorAll('a[role="tab"]').length > 0;
+		const tabsExist = document.querySelectorAll('[role="tab"]').length > 0;
 		if (tabsExist) {
 			removeForYouAndSelectFollowing();
 		} else {

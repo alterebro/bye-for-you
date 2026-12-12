@@ -30,6 +30,10 @@ This extension currently supports the following interface languages:
 - **Japanese** (ja) · by [@kkukileon305](https://github.com/kkukileon305)
 - **Danish** (da) · by [@ssnielsen](https://github.com/ssnielsen)
 
+**Language-agnostic on the new X layout.** Recent versions of X expose the timeline tabs with a `data-pinned-timeline` attribute (`for-you` / `following`). When present, the extension matches tabs using that attribute instead of visible text, so it works automatically in **every interface language** without needing a translation.
+
+The language list above is only used as a **fallback** for the legacy X layout, which has no such attribute and must be matched by its translated labels. If you're still on the old layout in an unsupported language, contributions are still welcome.
+
 If you use X in another language and want the extension to work for you too, you can help!
 <br />Open a [Pull Request](https://github.com/alterebro/bye-for-you/pulls) or [Issue](https://github.com/alterebro/bye-for-you/issues) with the translations used for the "For You" and "Following" tabs, including the language code:
 
