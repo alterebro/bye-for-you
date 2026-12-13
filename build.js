@@ -62,11 +62,28 @@ function writeManifest(target, outDir) {
 	const manifestPath = path.join(outDir, 'manifest.json');
 	const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
 	manifest.version = version;
+
 	if (target === 'firefox') {
+		// Firefox MV2: host access from content_scripts is granted at install
+		// and persists across updates (no MV3 origin controls or permission
+		// prompts), so the extension works with zero user interaction.
+		manifest.manifest_version = 2;
+		delete manifest.host_permissions;
+		delete manifest.optional_host_permissions;
+
+		if (manifest.action) {
+			const browserAction = { ...manifest.action };
+			delete browserAction.default_popup;
+			manifest.browser_action = browserAction;
+			delete manifest.action;
+		}
+
 		manifest.browser_specific_settings = geckoBlock.browser_specific_settings;
 	} else {
+		delete manifest.optional_host_permissions;
 		delete manifest.browser_specific_settings;
 	}
+
 	fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 }
 
